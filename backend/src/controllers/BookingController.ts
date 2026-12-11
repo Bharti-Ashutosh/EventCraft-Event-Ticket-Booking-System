@@ -1,8 +1,9 @@
 import { Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { BookingService } from '../services/BookingService';
-import { UnauthorizedError, ValidationError } from '../domain/errors';
+import { UnauthorizedError } from '../domain/errors';
 import { AuthenticatedRequest } from '../types';
+import { parseOrThrow } from '../utils/validate';
 
 const bookTicketsSchema = z.object({
   tickets: z
@@ -27,14 +28,11 @@ export class BookingController {
   book = async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
     try {
       if (!req.user) throw new UnauthorizedError();
-      const parsed = bookTicketsSchema.safeParse(req.body);
-      if (!parsed.success) {
-        throw new ValidationError(parsed.error.errors.map((e) => e.message).join(', '));
-      }
+      const data = parseOrThrow(bookTicketsSchema, req.body);
       const booking = await this.bookingService.bookTickets(
         req.user.userId,
         String(req.params.id),
-        parsed.data.tickets
+        data.tickets
       );
       res.status(201).json(booking);
     } catch (error) {
@@ -44,14 +42,8 @@ export class BookingController {
 
   addSeats = async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const parsed = addSeatsSchema.safeParse(req.body);
-      if (!parsed.success) {
-        throw new ValidationError(parsed.error.errors.map((e) => e.message).join(', '));
-      }
-      const event = await this.bookingService.addSeats(
-        String(req.params.id),
-        parsed.data.seats
-      );
+      const data = parseOrThrow(addSeatsSchema, req.body);
+      const event = await this.bookingService.addSeats(String(req.params.id), data.seats);
       res.status(200).json(event);
     } catch (error) {
       next(error);

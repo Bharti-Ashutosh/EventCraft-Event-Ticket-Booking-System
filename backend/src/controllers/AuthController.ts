@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { AuthService } from '../services/AuthService';
-import { ValidationError } from '../domain/errors';
+import { parseOrThrow } from '../utils/validate';
 
 const registerSchema = z.object({
   name: z.string().trim().min(1, 'Name is required'),
@@ -23,11 +23,8 @@ export class AuthController {
 
   register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const parsed = registerSchema.safeParse(req.body);
-      if (!parsed.success) {
-        throw new ValidationError(parsed.error.errors.map((e) => e.message).join(', '));
-      }
-      const result = await this.authService.register(parsed.data);
+      const data = parseOrThrow(registerSchema, req.body);
+      const result = await this.authService.register(data);
       res.status(201).json(result);
     } catch (error) {
       next(error);
@@ -36,11 +33,8 @@ export class AuthController {
 
   login = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const parsed = loginSchema.safeParse(req.body);
-      if (!parsed.success) {
-        throw new ValidationError(parsed.error.errors.map((e) => e.message).join(', '));
-      }
-      const result = await this.authService.login(parsed.data);
+      const data = parseOrThrow(loginSchema, req.body);
+      const result = await this.authService.login(data);
       res.status(200).json(result);
     } catch (error) {
       next(error);

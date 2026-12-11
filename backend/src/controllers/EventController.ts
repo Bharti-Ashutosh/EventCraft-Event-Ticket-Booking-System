@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { EventService } from '../services/EventService';
-import { ValidationError } from '../domain/errors';
+import { parseOrThrow } from '../utils/validate';
 
 const createEventSchema = z.object({
   eventCode: z.string().trim().min(1, 'Event code is required'),
@@ -23,11 +23,8 @@ export class EventController {
 
   create = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const parsed = createEventSchema.safeParse(req.body);
-      if (!parsed.success) {
-        throw new ValidationError(parsed.error.errors.map((e) => e.message).join(', '));
-      }
-      const event = await this.eventService.createEvent(parsed.data);
+      const data = parseOrThrow(createEventSchema, req.body);
+      const event = await this.eventService.createEvent(data);
       res.status(201).json(event);
     } catch (error) {
       next(error);
@@ -67,11 +64,8 @@ export class EventController {
 
   update = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const parsed = updateEventSchema.safeParse(req.body);
-      if (!parsed.success) {
-        throw new ValidationError(parsed.error.errors.map((e) => e.message).join(', '));
-      }
-      const event = await this.eventService.updateEvent(String(req.params.id), parsed.data);
+      const data = parseOrThrow(updateEventSchema, req.body);
+      const event = await this.eventService.updateEvent(String(req.params.id), data);
       res.status(200).json(event);
     } catch (error) {
       next(error);
