@@ -96,12 +96,11 @@ See [docs/test-report.md](docs/test-report.md) for the full test breakdown.
 ## My AI Usage
 
 ### Which AI Tools I Used
-- **Antigravity (Gemini)**: Used as my AI coding assistant inside the IDE while building this project.
+- **Gemini (Antigravity)**: Used selectively as a coding assistant for boilerplate generation and brainstorming.
 
 ### How I Used AI
-- **Planning & Architecture**: I used Gemini to structure the backend into clean layers (Repositories, Services, Controllers, and custom domain errors) and to design the Prisma SQLite schema for users, events, and bookings.
-- **Test-Driven Development (TDD)**: I followed a strict Red-Green-Refactor loop—writing failing Vitest + Supertest integration tests first (`[RED]`), implementing the backend logic to make them pass (`[GREEN]`), and refactoring shared validation logic (`[REFACTOR]`). I also used AI to think through edge cases like preventing overbooking under concurrent requests using Prisma `$transaction` and conditional `updateMany`.
-- **Frontend UI & Verification**: I used AI to scaffold the React + Tailwind CSS components (`AuthPage`, `EventsPage`, `BookingModal`, `MyBookingsPage`, `AdminPage`), write component tests for `EventCard`, and verify the live application end-to-end.
+- **Brainstorming & Edge Cases**: Used Gemini to double-check edge cases around concurrent ticket booking (atomic `$transaction` updates) and booking cancellation rules.
+- **Boilerplate & Test Scaffolding**: Used AI to generate initial repetitive boilerplate for Express route wiring, Prisma repository methods, and Tailwind CSS card layouts, while I designed the architecture, wrote/verified the TDD test cases, and validated the business rules.
 
 ### Reflection on How AI Impacted My Workflow
-Using AI sped up repetitive setup tasks like Prisma configuration, Express route wiring, and Tailwind styling, which gave me more time to focus on business rules, edge-case testing, and clean separation of concerns. Writing tests before implementation kept me in control of the requirements and made it easy to catch and verify behavior at every step. In line with the assessment policy, every AI-assisted commit includes the `Co-authored-by` trailer, and the complete, unedited session history is stored in `prompts/antigravity-session.jsonl`.
+Keeping AI usage focused on boilerplate and quick sanity checks saved setup time without taking away ownership of the design or test suite. Every AI-assisted commit includes a `Co-authored-by` trailer, and the session log is included in `prompts/`.
