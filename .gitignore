@@ -18,6 +18,7 @@ prisma/*.db-journal
 dist/
 build/
 coverage/
+*.tsbuildinfo
 
 # Logs & OS files
 *.log

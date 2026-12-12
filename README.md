@@ -95,14 +95,13 @@ See [docs/test-report.md](docs/test-report.md) for the full test breakdown.
 
 ## My AI Usage
 
-### AI Tools Used
-- **Antigravity (Gemini)**: Used as an AI pair-programming assistant throughout the development lifecycle.
+### Which AI Tools I Used
+- **Antigravity (Gemini)**: Used as my AI coding assistant inside the IDE while building this project.
 
 ### How I Used AI
-1. **Architecture & Planning**: Collaborated with Antigravity to design the layered backend architecture (Repository + Service + Controller + Domain Errors), SQLite Prisma schema, and atomic transaction strategy for ticket booking and cancellation.
-2. **Test-Driven Development (Red-Green-Refactor)**: Used AI to author integration test suites (`auth.test.ts`, `events.test.ts`, `bookings.test.ts`) first, verified each test suite failed in the `[RED]` phase before writing implementation code, implemented the minimal passing code in `[GREEN]`, and refactored shared validation logic in `[REFACTOR]`.
-3. **Frontend Scaffolding & Styling**: Leveraged AI to scaffold the React + Tailwind CSS SPA (`AuthPage`, `EventsPage`, `BookingModal`, `MyBookingsPage`, `AdminPage`) and `EventCard` unit tests.
-4. **End-to-End Browser Verification**: Used Antigravity's browser verification subagent to test the live full-stack flow (registration/login, seat decrement on booking, sold-out button disabling, booking list, and admin event studio).
+- **Planning & Architecture**: I used Gemini to structure the backend into clean layers (Repositories, Services, Controllers, and custom domain errors) and to design the Prisma SQLite schema for users, events, and bookings.
+- **Test-Driven Development (TDD)**: I followed a strict Red-Green-Refactor loop—writing failing Vitest + Supertest integration tests first (`[RED]`), implementing the backend logic to make them pass (`[GREEN]`), and refactoring shared validation logic (`[REFACTOR]`). I also used AI to think through edge cases like preventing overbooking under concurrent requests using Prisma `$transaction` and conditional `updateMany`.
+- **Frontend UI & Verification**: I used AI to scaffold the React + Tailwind CSS components (`AuthPage`, `EventsPage`, `BookingModal`, `MyBookingsPage`, `AdminPage`), write component tests for `EventCard`, and verify the live application end-to-end.
 
-### Reflection on AI Impact
-Using AI within a strict TDD workflow significantly accelerated boilerplate creation (Prisma setup, Express wiring, Tailwind layouts) while keeping correctness anchored by automated tests written before implementation. Every AI-assisted commit includes the `Co-authored-by` trailer, and the raw, unedited session transcript is preserved in the `prompts/` directory.
+### Reflection on How AI Impacted My Workflow
+Using AI sped up repetitive setup tasks like Prisma configuration, Express route wiring, and Tailwind styling, which gave me more time to focus on business rules, edge-case testing, and clean separation of concerns. Writing tests before implementation kept me in control of the requirements and made it easy to catch and verify behavior at every step. In line with the assessment policy, every AI-assisted commit includes the `Co-authored-by` trailer, and the complete, unedited session history is stored in `prompts/antigravity-session.jsonl`.
