@@ -26,6 +26,10 @@ export function createApp(prismaClient: PrismaClient = defaultPrisma): Express {
   app.use(cors());
   app.use(express.json());
 
+  app.get('/', (_req, res) => {
+    res.status(200).json({ name: 'EventCraft API', status: 'ok', health: '/api/health' });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.status(200).json({ status: 'ok' });
   });
